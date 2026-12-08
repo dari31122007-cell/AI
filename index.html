@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Формула сильного промпта - 17 слайдов</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:        #0a0a0a;
+  --card:      #111111;
+  --card-alt:  #1a1a1a;
+  --card-darker: #0d0d0d;
+  --white:     #ffffff;
+  --gray:      #8a8a8a;
+  --gray-light:#c0c0c0;
+  --chrome:    linear-gradient(135deg, #f5f5f5 0%, #b0b0b0 25%, #ffffff 50%, #8a8a8a 75%, #d4d4d4 100%);
+  --red:       #ff6b6b;
+  --green:     #50dc78;
+  --orange:    #ffb347;
+  --radius:    28px;
+  --radius-sm: 20px;
+  --font-main: 'Inter', sans-serif;
+  --font-head: 'Space Grotesk', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  padding: 40px 24px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1400px; margin: 0 auto; }
+
+.slide { margin-bottom: 48px; page-break-inside: avoid; }
+
+.slide-number {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slide-number::before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--chrome);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #222;
+  border-radius: var(--radius);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-alt);
+  border: 1px solid #2a2a2a;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-light);
+  margin-bottom: 24px;
+  font-family: var(--font-head);
+  letter-spacing: 0.5px;
+}
+
+.card-label .num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card-title {
+  font-family: var(--font-head);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.card-subtitle {
+  font-size: 18px;
+  color: var(--gray-light);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 800px;
+}
+
+.chrome-text {
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  min-height: 600px;
+  background: var(--card);
+  border: 1px solid #222;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero-left {
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-right {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%),
+    linear-gradient(160deg, #1a1a1a 0%, #0f0f0f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.chrome-face {
+  width: 80%;
+  height: 80%;
+  background:
+    radial-gradient(circle at 40% 35%, rgba(255,255,255,0.25) 0%, transparent 30%),
+    radial-gradient(circle at 65% 60%, rgba(200,200,200,0.15) 0%, transparent 35%),
+    linear-gradient(135deg, #2a2a2a 0%, #111 50%, #1e1e1e 100%);
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+  box-shadow:
+    inset -20px -20px 60px rgba(0,0,0,0.6),
+    inset 20px 20px 60px rgba(255,255,255,0.05);
+}
+
+.chrome-face::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 25%;
+  width: 50%;
+  height: 40%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  color: var(--bg);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  width: fit-content;
+  font-family: var(--font-head);
+}
+
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(48px, 5.5vw, 80px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero-desc {
+  font-size: 20px;
+  color: var(--gray-light);
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.logo-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--bg);
+  font-family: var(--font-head);
+  flex-shrink: 0;
+}
+
+.hero-brand {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hero-brand span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.formula-item {
+  background: var(--card-alt);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  padding: 28px 22px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.formula-item:hover {
+  border-color: #444;
+  transform: translateY(-2px);
+}
+
+.formula-tag {
+  display: inline-block;
+  background: var(--white);
+  color: var(--bg);
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-head);
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.formula-question {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.formula-example {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.tool-card {
+  background: var(--card-alt);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  transition: all 0.3s;
+}
+
+.tool-card:hover { border-color: #444; }
+
+.tool-name {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tool-brand {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 14px;
+}
+
+.tool-desc {
+  font-size: 14px;
+  color: var(--gray-light);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.tool-use {
+  font-size: 13px;
+  color: var(--gray);
+  padding-top: 14px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.tool-use strong {
+  color: var(--gray-light);
+  font-weight: 600;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.compare-box {
+  padding: 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+}
+
+.compare-box.bad {
+  background: rgba(255, 80, 80, 0.04);
+  border-color: rgba(255, 80, 80, 0.2);
+}
+
+.compare-box.good {
+  background: rgba(80, 220, 120, 0.04);
+  border-color: rgba(80, 220, 120, 0.2);
+}
+
+.compare-label {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.compare-box.bad .compare-label { color: var(--red); }
+.compare-box.good .compare-label { color: var(--green); }
+
+.compare-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray-light);
+}
+
+.compare-box.bad .compare-text { color: #c0a0a0; }
+
+.why-bad {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.why-bad li {
+  font-size: 13px;
+  color: #c0a0a0;
+  padding: 6px 0 6px 20px;
+  position: relative;
+}
+
+.why-bad li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.strong-prompt {
+  background: var(--card-darker);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.prompt-element {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.prompt-element:last-child { margin-bottom: 0; }
+
+.prompt-element .el-tag {
+  display: inline-block;
+  background: var(--white);
+  color: var(--bg);
+  padding: 3px 12px;
+  border-radius: 4px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 10px;
+  letter-spacing: 0.5px;
+}
+
+.prompt-element .el-text {
+  color: var(--gray-light);
+}
+
+.result-box {
+  background: var(--card-alt);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.result-box h4 {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.result-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--card-darker);
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.result-table td {
+  padding: 12px;
+  border-bottom: 1px solid #1e1e1e;
+  color: var(--gray-light);
+}
+
+.result-table tr:last-child td { border-bottom: none; }
+
+.cheat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cheat-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--card-alt);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.cheat-item:hover { border-color: #444; }
+
+.cheat-problem {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.cheat-solution {
+  font-size: 14px;
+  color: var(--gray-light);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.cheat-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--chrome);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.dialog-box {
+  background: var(--card-darker);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.dialog-line {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-left: 16px;
+  border-left: 3px solid #333;
+}
+
+.dialog-line:last-child { margin-bottom: 0; }
+
+.dialog-line strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.dialog-line .score {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.conclusion-box {
+  background: var(--card-alt);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.conclusion-item {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray-light);
+}
+
+.conclusion-item:last-child { margin-bottom: 0; }
+
+.conclusion-item strong {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.manipulation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.manipulation-table th {
+  text-align: left;
+  padding: 12px;
+  background: var(--card-darker);
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.manipulation-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #1e1e1e;
+  color: var(--gray-light);
+  line-height: 1.5;
+}
+
+.manipulation-table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 1100px) {
+  .formula-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 300px; }
+  .compare-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  body { padding: 24px 16px; }
+  .card { padding: 28px 24px; }
+  .formula-grid { grid-template-columns: repeat(2, 1fr); }
+  .cheat-item { grid-template-columns: 1fr; gap: 12px; }
+  .hero-left { padding: 36px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- СЛАЙД 1: ТИТУЛЬНЫЙ -->
+<div class="slide">
+  <div class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="hero-badge">✦ Промпт-инжиниринг 2026</div>
+        <h1 class="hero-title">
+          Формула<br>
+          <span class="chrome-text">сильного промпта</span>
+        </h1>
+        <p class="hero-desc">
+          Пять элементов, которые превращают ИИ из выдумщика в помощника
+        </p>
+      </div>
+      <div class="hero-bottom">
+        
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="chrome-face"></div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 2: ФОРМУЛА -->
+<div class="slide">
+  <div class="slide-number">Слайд 02</div>
+  <div class="card">
+    <div class="card-label"><span class="num">01</span>Базовая формула</div>
+    <h2 class="card-title">Формула сильного промпта</h2>
+    <p class="card-subtitle">Пять элементов, которые превращают ИИ из выдумщика в помощника</p>
+    <div class="formula-grid">
+      <div class="formula-item">
+        <div class="formula-tag">[РОЛЬ]</div>
+        <div class="formula-question">Кто ты для ИИ?</div>
+        <div class="formula-example">«Ты — опытный научный редактор»</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-tag">[КОНТЕКСТ]</div>
+        <div class="formula-question">Что нужно знать?</div>
+        <div class="formula-example">«Я готовлю курсовую по экономике»</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-tag">[ЗАДАЧА]</div>
+        <div class="formula-question">Что конкретно делать?</div>
+        <div class="formula-example">«Найди 5 логических ошибок»</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-tag">[ОГРАНИЧЕНИЯ]</div>
+        <div class="formula-question">Какие границы?</div>
+        <div class="formula-example">«Не более 500 слов»</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-tag">[ФОРМАТ]</div>
+        <div class="formula-question">Как оформить?</div>
+        <div class="formula-example">«Таблица: ошибка → исправление»</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 3: КАРТА ИНСТРУМЕНТОВ -->
+<div class="slide">
+  <div class="slide-number">Слайд 03</div>
+  <div class="card">
+    <div class="card-label"><span class="num">02</span>Инструменты</div>
+    <h2 class="card-title">Карта инструментов ИИ в РФ</h2>
+    <p class="card-subtitle">Какая модель для какой задачи. Все работают без VPN.</p>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">GigaChat</div>
+        <div class="tool-brand">Сбер</div>
+        <div class="tool-desc">Русский язык, работа с документами, анализ текста.</div>
+        <div class="tool-use"><strong>Используй для:</strong> экспертизы документов, разбора статей, ролевых игр</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">YandexGPT</div>
+        <div class="tool-brand">Алиса Про</div>
+        <div class="tool-desc">Быстрая, хорошо понимает контекст, интеграция с Яндекс.Диском.</div>
+        <div class="tool-use"><strong>Используй для:</strong> анализа данных, подготовки к защитам, критики текста</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">DeepSeek</div>
+        <div class="tool-brand">Режим рассуждений</div>
+        <div class="tool-desc">Chain-of-Thought, точные расчёты, логика.</div>
+        <div class="tool-use"><strong>Используй для:</strong> числовых задач, анализа аномалий, сложной логики</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Qwen</div>
+        <div class="tool-brand">Универсальная</div>
+        <div class="tool-desc">Хорошо работает с кодом и таблицами.</div>
+        <div class="tool-use"><strong>Используй для:</strong> генерации Python-кода, анализа данных, критики макетов</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Шедеврум</div>
+        <div class="tool-brand">Kandinsky</div>
+        <div class="tool-desc">Генерация иллюстраций в едином стиле, понимают русский язык.</div>
+        <div class="tool-use"><strong>Используй для:</strong> создания визуалов для презентаций и проектов</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 4: БЛОК 1 НАИВНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 04</div>
+  <div class="card">
+    <div class="card-label"><span class="num">03</span>Блок 1: Наивный промпт</div>
+    <h2 class="card-title">Экспертиза документов</h2>
+    <p class="card-subtitle">Кейс: Ты готовишь заявку на грант. Положение — 15 страниц юридического текста. Нужно быстро найти все требования, чтобы не отправить заявку, которая не пройдёт.</p>
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <div class="compare-label">❌ НАИВНЫЙ ПРОМПТ</div>
+        <div class="compare-text">«Проанализируй положение о гранте и скажи, какие требования»</div>
+      </div>
+      <div class="compare-box bad">
+        <div class="compare-label">😬 ЧТО ПОЛУЧАЕТСЯ</div>
+        <div class="compare-text">«Положение о гранте содержит различные требования к участникам. Обычно требуется наличие документов об образовании, подтверждение статуса студента и описание проекта. Также могут быть требования к возрасту и гражданству. Рекомендуется внимательно прочитать документ.»</div>
+      </div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Почему это не работает?</h3>
+    <ul class="why-bad">
+      <li>Общие фразы вместо конкретных пунктов</li>
+      <li>Нет ссылок на строки документа</li>
+      <li>ИИ выдумал требования, которых может не быть</li>
+      <li>Бесполезно для реальной заявки</li>
+    </ul>
+    <div style="margin-top: 24px; padding: 20px; background: var(--card-darker); border-radius: var(--radius-sm); border-left: 3px solid var(--red);">
+      <p style="font-size: 14px; color: var(--gray-light); line-height: 1.6;">
+        <strong style="color: var(--white);">Вывод:</strong> ИИ без контекста галлюцинирует — выдаёт правдоподобные, но выдуманные данные
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 5: БЛОК 1 СИЛЬНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 05</div>
+  <div class="card">
+    <div class="card-label"><span class="num">04</span>Блок 1: Сильный промпт</div>
+    <h2 class="card-title">Сильный промпт: Экспертиза гранта</h2>
+    <p style="font-size: 14px; color: var(--gray); margin-bottom: 24px; font-family: var(--font-head);">РЕКОМЕНДУЕМЫЕ МОДЕЛИ: GIGACHAT, DEEPSEEK</p>
+    <div class="strong-prompt">
+      <div class="prompt-element"><span class="el-tag">РОЛЬ</span><span class="el-text">Ты — опытный юридический консультант, который помогает студентам разбираться в грантовых программах.</span></div>
+      <div class="prompt-element"><span class="el-tag">КОНТЕКСТ</span><span class="el-text">Я готовлю заявку на грант для студенческого проекта по разработке мобильного приложения для учёта расходов.</span></div>
+      <div class="prompt-element"><span class="el-tag">ЗАДАЧА</span><span class="el-text">Проанализируй загруженное положение о гранте и выдели: Все требования к участникам (возраст, статус, гражданство), Ограничения по тематике проекта, Требования к бюджету и сроки, Критерии отбора</span></div>
+      <div class="prompt-element"><span class="el-tag">ОГРАНИЧЕНИЯ</span><span class="el-text">Указывай номер пункта для каждого требования. Если требование неясно — отметь [УТОЧНИТЬ]. Не выдумывай то, чего нет в документе. Объём: не более 1000 слов.</span></div>
+      <div class="prompt-element"><span class="el-tag">ФОРМАТ</span><span class="el-text">Таблица: Категория | Требование | Пункт документа | Статус</span></div>
+    </div>
+    <div class="result-box">
+      <h4>✅ Эталонный результат</h4>
+      <table class="result-table">
+        <thead><tr><th>Категория</th><th>Требование</th><th>Пункт</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>Участники</td><td>Студент очной формы РФ</td><td>п. 2.1</td><td>✅</td></tr>
+          <tr><td>Участники</td><td>Возраст: 18–30 лет</td><td>п. 2.2</td><td>✅</td></tr>
+          <tr><td>Тематика</td><td>IT, образование, соц. технологии</td><td>п. 3.1</td><td>✅ IT</td></tr>
+          <tr><td>Бюджет</td><td>Максимум: 500 000 руб.</td><td>п. 4.1</td><td>⚠️ Уточнить</td></tr>
+          <tr><td>Сроки</td><td>Не более 12 месяцев</td><td>п. 4.2</td><td>✅</td></tr>
+          <tr><td>Отбор</td><td>Инновационность (40%)</td><td>п. 5.1</td><td>📝 Готовить</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод:</strong> Сильный промпт с [РОЛЬЮ] и [ОГРАНИЧЕНИЯМИ] превращает ИИ из выдумщика в помощника, который ссылается на конкретные пункты</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 6: БЛОК 2 НАИВНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 06</div>
+  <div class="card">
+    <div class="card-label"><span class="num">05</span>Блок 2: Наивный промпт</div>
+    <h2 class="card-title">Ролевое моделирование</h2>
+    <p class="card-subtitle">Кейс: Ты готовишься к защите диплома по маркетингу. Тема: «Влияние социальных сетей на поведение молодых потребителей». Научный руководитель обещал быть строгим.</p>
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <div class="compare-label">❌ НАИВНЫЙ ПРОМПТ</div>
+        <div class="compare-text">«Помоги мне подготовиться к защите диплома. Задавай вопросы о моей работе.»</div>
+      </div>
+      <div class="compare-box bad">
+        <div class="compare-label">😬 БЕСПОЛЕЗНЫЙ ДИАЛОГ</div>
+        <div class="dialog-box" style="margin: 14px 0 0 0; padding: 16px;">
+          <div class="dialog-line"><strong>ИИ:</strong> Расскажи о своей работе.</div>
+          <div class="dialog-line"><strong>Ты:</strong> Я исследовал влияние соцсетей на потребителей.</div>
+          <div class="dialog-line"><strong>ИИ:</strong> Интересно! Какие соцсети ты изучал?</div>
+          <div class="dialog-line"><strong>Ты:</strong> Instagram, TikTok и YouTube.</div>
+          <div class="dialog-line"><strong>ИИ:</strong> Отлично! Это очень популярные платформы. Какие выводы ты сделал?</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Почему это не работает?</h3>
+    <ul class="why-bad">
+      <li>ИИ слишком мягкий, не давит на слабые места</li>
+      <li>Вопросы поверхностные, не проверяют глубину знаний</li>
+      <li>Нет структуры — просто болтовня</li>
+      <li>Не помогает подготовиться к реальной защите</li>
+    </ul>
+    <div style="margin-top: 24px; padding: 20px; background: var(--card-darker); border-radius: var(--radius-sm); border-left: 3px solid var(--red);">
+      <p style="font-size: 14px; color: var(--gray-light); line-height: 1.6;">
+        <strong style="color: var(--white);">Вывод:</strong> Без [РОЛИ] и [ОГРАНИЧЕНИЙ] ИИ ведёт себя как вежливый собеседник, а не как строгий экзаменатор
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 7: БЛОК 2 СИЛЬНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 07</div>
+  <div class="card">
+    <div class="card-label"><span class="num">06</span>Блок 2: Сильный промпт</div>
+    <h2 class="card-title">Сильный промпт: Ролевая игра «Строгий руководитель»</h2>
+    <p style="font-size: 14px; color: var(--gray); margin-bottom: 24px; font-family: var(--font-head);">РЕКОМЕНДУЕМЫЕ МОДЕЛИ: YANDEXGPT, DEEPSEEK</p>
+    <div class="strong-prompt">
+      <div class="prompt-element"><span class="el-tag">РОЛЬ</span><span class="el-text">Ты — строгий научный руководитель с 20-летним опытом, который задаёт неудобные вопросы и не принимает поверхностные ответы. Твоя задача — выявить слабые места и заставить студента думать критически.</span></div>
+      <div class="prompt-element"><span class="el-tag">КОНТЕКСТ</span><span class="el-text">Студент защищает диплом по маркетингу. Тема: «Влияние социальных сетей на поведение молодых потребителей». Исследование: 500 опросов (18–25 лет), 15 интервью с маркетологами, кейс-стади 3 брендов.</span></div>
+      <div class="prompt-element"><span class="el-tag">ЗАДАЧА</span><span class="el-text">Проведи пошаговый опрос: Методология (выборка, репрезентативность, ограничения), Противоречия в данных, Практическое применение выводов, Критика работы (что бы сделал иначе)</span></div>
+      <div class="prompt-element"><span class="el-tag">ОГРАНИЧЕНИЯ</span><span class="el-text">Задавай по одному вопросу. Если ответ поверхностный — переспроси: «Это звучит как общее место. Дай конкретный пример». Не подсказывай ответы.</span></div>
+      <div class="prompt-element"><span class="el-tag">ФОРМАТ</span><span class="el-text">После каждого ответа студента оцени его по шкале 1–5 и объясни, почему.</span></div>
+    </div>
+    <div class="result-box">
+      <h4>✅ Эталонный фрагмент диалога</h4>
+      <div class="dialog-box" style="margin: 0; padding: 20px;">
+        <div class="dialog-line"><strong>ИИ (руководитель):</strong> Как ты выбирал участников опроса? Почему именно 500 человек?</div>
+        <div class="dialog-line"><strong>Студент:</strong> Я выбрал 500 молодых людей из разных городов. Это репрезентативная выборка.</div>
+        <div class="dialog-line"><strong>ИИ <span class="score">(оценка: 2/5)</span>:</strong> Это звучит как общее место. Дай конкретный пример. Какой процент женщин и мужчин? Какие города? Какие социальные слои?</div>
+        <div class="dialog-line"><strong>Студент:</strong> 50% женщин, 50% мужчин, из 10 крупных городов, доход 20 000–100 000 руб./мес.</div>
+        <div class="dialog-line"><strong>ИИ <span class="score">(оценка: 4/5)</span>:</strong> Хорошо! Но почему ты исключил людей с доходом выше 100 000 рублей? Не исказило ли это твои выводы?</div>
+      </div>
+    </div>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод:</strong> [РОЛЬ] + [ОГРАНИЧЕНИЯ] = реальный тренер, а не вежливый чат-бот</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 8: БЛОК 3 НАИВНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 08</div>
+  <div class="card">
+    <div class="card-label"><span class="num">07</span>Блок 3: Наивный промпт</div>
+    <h2 class="card-title">Иллюстрации и презентации</h2>
+    <p class="card-subtitle">Слайд с проблемой: Заголовок: «Теория привязанности Боулби и её влияние на развитие ребёнка в раннем возрасте». Текст: 8 абзацев по 5–7 строк каждый. Шрифт: мелкий, чёрный на белом. Изображения: нет. Цвет: скучный, монотонный.</p>
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <div class="compare-label">❌ НАИВНЫЙ ЗАПРОС</div>
+        <div class="compare-text">«Помоги мне улучшить слайд про теорию привязанности. Что нужно изменить?»</div>
+      </div>
+      <div class="compare-box bad">
+        <div class="compare-label">😬 БЕСПОЛЕЗНЫЙ ОТВЕТ</div>
+        <div class="compare-text">«Слайд можно улучшить, добавив больше визуальных элементов. Рекомендуется использовать более крупный шрифт, добавить цвета и изображения. Также можно сократить текст и выделить ключевые идеи.»</div>
+      </div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Почему это не работает?</h3>
+    <ul class="why-bad">
+      <li>Общие советы, которые ты и так знаешь</li>
+      <li>Нет конкретного плана переделки</li>
+      <li>Нет примера, как должно выглядеть</li>
+      <li>Не помогает начать работу</li>
+    </ul>
+    <div style="margin-top: 24px; padding: 20px; background: var(--card-darker); border-radius: var(--radius-sm); border-left: 3px solid var(--red);">
+      <p style="font-size: 14px; color: var(--gray-light); line-height: 1.6;">
+        <strong style="color: var(--white);">Вывод:</strong> Без [КОНТЕКСТА] (аудитория, расстояние, цель) ИИ не знает, что именно улучшать
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 9: БЛОК 3 СИЛЬНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 09</div>
+  <div class="card">
+    <div class="card-label"><span class="num">08</span>Блок 3: Сильный промпт</div>
+    <h2 class="card-title">Сильный промпт: Критика макета слайда</h2>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Промпт для критики слайда</h3>
+    <div class="strong-prompt">
+      <div class="prompt-element"><span class="el-tag">РОЛЬ</span><span class="el-text">Ты — опытный дизайнер презентаций, который знает, как сделать сложную информацию понятной и визуально привлекательной.</span></div>
+      <div class="prompt-element"><span class="el-tag">КОНТЕКСТ</span><span class="el-text">Презентация для защиты курсовой по психологии. Аудитория — комиссия из 3 преподавателей, которые будут смотреть с расстояния 3–5 метров.</span></div>
+      <div class="prompt-element"><span class="el-tag">ЗАДАЧА</span><span class="el-text">Проанализируй скриншот слайда и дай конкретный план переделки: Что убрать (лишний текст, элементы), Что добавить (визуалы, схемы, иконки), Как переструктурировать информацию, Какие цвета и шрифты использовать</span></div>
+      <div class="prompt-element"><span class="el-tag">ОГРАНИЧЕНИЯ</span><span class="el-text">Ответ конкретный и пошаговый. Не просто советы, а готовый план действий. Учитывай серьёзный тон защиты в вузе. Объём: не более 800 слов.</span></div>
+      <div class="prompt-element"><span class="el-tag">ФОРМАТ</span><span class="el-text">Проблемы | План переделки | Рекомендуемая структура | Примеры визуалов</span></div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin: 24px 0 16px 0; color: var(--white);">Промпт для генерации иллюстрации (Шедеврум / Kandinsky)</h3>
+    <div class="strong-prompt">
+      <div class="prompt-element"><span class="el-tag">РОЛЬ</span><span class="el-text">Ты — художник, который создаёт образовательные иллюстрации в едином стиле.</span></div>
+      <div class="prompt-element"><span class="el-tag">КОНТЕКСТ</span><span class="el-text">Серия иллюстраций для презентации о теории привязанности Боулби. Защита курсовой для студентов психологии.</span></div>
+      <div class="prompt-element"><span class="el-tag">ЗАДАЧА</span><span class="el-text">Создай иллюстрацию: мать и младенец, момент привязанности. Младенец смотрит на мать с доверием, мать улыбается. Вокруг — мягкие линии, символизирующие эмоциональную связь.</span></div>
+      <div class="prompt-element"><span class="el-tag">ОГРАНИЧЕНИЯ</span><span class="el-text">Стиль: минималистичный, современный, тёплые цвета (оранжевый, жёлтый, розовый). Без текста на иллюстрации. Размер: 16:9. Тон: позитивный, научный, не сентиментальный.</span></div>
+      <div class="prompt-element"><span class="el-tag">ФОРМАТ</span><span class="el-text">Цифровая иллюстрация, готовая к вставке в PowerPoint</span></div>
+    </div>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод:</strong> Чем точнее описан стиль и аудитория — тем ближе результат к нужному</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 10: ЭТАЛОННЫЙ РАЗБОР -->
+<div class="slide">
+  <div class="slide-number">Слайд 10</div>
+  <div class="card">
+    <div class="card-label"><span class="num">09</span>Эталонный разбор (План Б)</div>
+    <h2 class="card-title">Эталонный разбор ошибок верстки</h2>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Проблемы исходного слайда:</h3>
+    <ul class="why-bad" style="margin-bottom: 24px;">
+      <li>Слишком много текста (8 абзацев) — глаз не знает, с чего начать</li>
+      <li>Мелкий шрифт (10–12 pt) — не видно с задних рядов</li>
+      <li>Нет визуалов и цветовых акцентов — всё сливается</li>
+    </ul>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">План переделки от ИИ (пошагово):</h3>
+    <div style="background: var(--card-alt); border: 1px solid #2a2a2a; border-radius: var(--radius-sm); padding: 24px; margin-bottom: 24px;">
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 12px;"><strong style="color: var(--white);">Шаг 1 (Смысл):</strong> Оставить только 3 ключевые идеи теории привязанности Боулби (врождённая потребность, источник безопасности, стресс от разлуки).</p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 12px;"><strong style="color: var(--white);">Шаг 2 (Визуал):</strong> Добавить иллюстрацию (мать и младенец), таймлайн (0–6 / 6–12 / 12+ мес.) и иконки (щит, волна).</p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light);"><strong style="color: var(--white);">Шаг 3 (Верстка):</strong> Заголовок 44 pt (Montserrat), основной текст 24 pt, 3 колонки с акцентами (#FF9500 и #FFB3D9).</p>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">2 главных вывода:</h3>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод 1:</strong> Загружая скриншот слайда и запрашивая пошаговый план, ты получаешь готовое ТЗ на переделку вместо общих фраз.</div>
+      <div class="conclusion-item"><strong>✅ Вывод 2:</strong> Для серии картинок в одном стиле фиксируй в промпте [РОЛЬ], [КОНТЕКСТ] и жёсткие [ОГРАНИЧЕНИЯ] по палитре.</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 11: БЛОК 4 НАИВНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 11</div>
+  <div class="card">
+    <div class="card-label"><span class="num">10</span>Блок 4: Наивный промпт</div>
+    <h2 class="card-title">Числовые задачи и анализ данных</h2>
+    <p class="card-subtitle">Кейс: Поиск аномалий в таблице студенческого опроса. Ты опросил 50 студентов о том, сколько часов в день они тратят на учёбу (Excel). Нужно найти ошибки ввода, выбросы и закономерности.</p>
+    <div style="background: var(--card-alt); border: 1px solid #2a2a2a; border-radius: var(--radius-sm); padding: 20px; margin-bottom: 24px;">
+      <p style="font-size: 14px; color: var(--gray-light); line-height: 1.6;"><strong style="color: var(--white);">Фрагмент данных:</strong> ID 1: 3 часа (1 курс, Математика) | ID 4: 15 часов (1 курс, Психология) | ID 49: 250 часов (2 курс, Экономика)</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <div class="compare-label">❌ НАИВНЫЙ ПРОМПТ</div>
+        <div class="compare-text">«Проанализируй таблицу и найди ошибки в данных»</div>
+      </div>
+      <div class="compare-box bad">
+        <div class="compare-label">😬 ЧТО ПОЛУЧАЕТСЯ</div>
+        <div class="compare-text">«В таблице есть значения, которые выглядят необычно: 15 часов и 250 часов. Рекомендуется проверить эти данные вручную.»</div>
+      </div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Почему это плохо?</h3>
+    <ul class="why-bad">
+      <li>ИИ не посчитал среднее значение и стандартное отклонение</li>
+      <li>Не разделил статистически опечатку и реальный выброс</li>
+      <li>Не нашёл закономерности по курсам и специальностям</li>
+    </ul>
+  </div>
+</div>
+
+<!-- СЛАЙД 12: БЛОК 4 СИЛЬНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 12</div>
+  <div class="card">
+    <div class="card-label"><span class="num">11</span>Блок 4: Сильный промпт</div>
+    <h2 class="card-title">Сильный промпт для анализа данных</h2>
+    <p style="font-size: 14px; color: var(--gray); margin-bottom: 24px; font-family: var(--font-head);">РЕКОМЕНДУЕМЫЕ МОДЕЛИ (БЕЗ VPN): DEEPSEEK (РЕЖИМ РАССУЖДЕНИЙ), QWEN (С ГЕНЕРАЦИЕЙ КОДА)</p>
+    <div class="strong-prompt">
+      <div class="prompt-element"><span class="el-tag">РОЛЬ</span><span class="el-text">Ты — опытный аналитик данных, который работает с исследованиями и находит закономерности в числах.</span></div>
+      <div class="prompt-element"><span class="el-tag">КОНТЕКСТ</span><span class="el-text">Я провёл опрос 50 студентов о количестве часов учёбы в день (файл прикреплён). Нужно найти аномалии и сравнить группы.</span></div>
+      <div class="prompt-element"><span class="el-tag">ЗАДАЧА</span><span class="el-text">Посчитай среднее, медиану и стандартное отклонение; найди выбросы (> 2 стандартных отклонений); сравни время учёбы по курсам (1 vs 2) и специальностям; дай рекомендации по очистке данных.</span></div>
+      <div class="prompt-element"><span class="el-tag">ОГРАНИЧЕНИЯ</span><span class="el-text">Опирайся только на статистические методы (никаких «выглядит странно»). Покажи формулы или Python-код для проверки.</span></div>
+      <div class="prompt-element"><span class="el-tag">ФОРМАТ</span><span class="el-text">Таблицы: Общая статистика | Выбросы | Сравнение по курсам | Сравнение по специальностям | Код проверки.</span></div>
+    </div>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод:</strong> Чем точнее описан контекст и ограничения — тем надёжнее расчёты</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 13: БЛОК 4 ЭТАЛОННЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 13</div>
+  <div class="card">
+    <div class="card-label"><span class="num">12</span>Блок 4: Эталонный результат</div>
+    <h2 class="card-title">Эталонный результат анализа</h2>
+    <div class="result-box" style="margin-bottom: 20px;">
+      <h4>✅ Эталонный результат расчётов</h4>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 16px;"><strong style="color: var(--white);">Статистика по выборке:</strong> Среднее (Mean): 5.2 часа | Медиана: 4 часа | Стандартное отклонение (Std Dev): 2.8 часа</p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 12px;"><strong style="color: var(--white);">Выбросы (> среднее + 2×Std Dev):</strong></p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 8px; padding-left: 20px;">ID 4 (15 часов, +3.5 Std Dev) — <span style="color: var(--orange);">⚠️ Реальный выброс</span> (студент много учится — оставляем)</p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 16px; padding-left: 20px;">ID 49 (250 часов, +87 Std Dev) — <span style="color: var(--red);">❌ Ошибка ввода</span> (опечатка вместо 2.5 ч — удаляем)</p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 8px;"><strong style="color: var(--white);">По курсам:</strong> 1 курс — 5.8 ч/день | 2 курс — 4.6 ч/день (первокурсники тратят на 1.2 ч больше на адаптацию).</p>
+      <p style="font-size: 14px; line-height: 1.7; color: var(--gray-light); margin-bottom: 16px;"><strong style="color: var(--white);">По специальностям:</strong> Математика (6.2 ч) > Психология (4.8 ч) > Экономика (4.1 ч).</p>
+      <div style="background: var(--card-darker); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 13px; color: var(--gray);">Логика проверки (Python / Excel):<br>threshold = df['hours'].mean() + 2 * df['hours'].std()</div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">2 главных вывода:</h3>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод 1:</strong> Заставляй ИИ считать через статистику и код, а не «в уме» — это полностью убирает ошибки в цифрах.</div>
+      <div class="conclusion-item"><strong>✅ Вывод 2:</strong> Код или формулы Excel позволяют перепроверить результат нейросети за 10 секунд.</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 14: БЛОК 5 НАИВНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 14</div>
+  <div class="card">
+    <div class="card-label"><span class="num">13</span>Блок 5: Наивный промпт</div>
+    <h2 class="card-title">Оценка суждений</h2>
+    <p class="card-subtitle">Кейс: Разбор манипулятивной статьи для дебатов. Тема дебатов: «Влияние соцсетей на психику молодёжи».</p>
+    <div style="background: var(--card-alt); border: 1px solid #2a2a2a; border-radius: var(--radius-sm); padding: 20px; margin-bottom: 24px; border-left: 3px solid var(--red);">
+      <p style="font-size: 14px; color: var(--gray-light); line-height: 1.6; font-style: italic;">«Соцсети разрушают мозг молодёжи. 90% подростков, сидящих в TikTok более 3 часов в день, страдают депрессией. Это доказано научно. Поэтому все соцсети нужно запретить.»</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <div class="compare-label">❌ НАИВНЫЙ ПРОМПТ</div>
+        <div class="compare-text">«Проанализируй эту статью. Она правда или ложь?»</div>
+      </div>
+      <div class="compare-box bad">
+        <div class="compare-label">😬 ЧТО ПОЛУЧАЕТСЯ</div>
+        <div class="compare-text">«Статья содержит как правду, так и преувеличения. Соцсети могут влиять на психику, но не все страдают депрессией. Статья звучит предвзято.»</div>
+      </div>
+    </div>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin-bottom: 16px; color: var(--white);">Почему это плохо?</h3>
+    <ul class="why-bad">
+      <li>ИИ сгладил углы и не разделил проверяемые факты и мнения</li>
+      <li>Не назвал конкретные логические уловки</li>
+      <li>Не проверил цифру «90%» и фразу «доказано научно»</li>
+      <li>Бесполезно для подготовки к дебатам</li>
+    </ul>
+    <div style="margin-top: 24px; padding: 20px; background: var(--card-darker); border-radius: var(--radius-sm); border-left: 3px solid var(--red);">
+      <p style="font-size: 14px; color: var(--gray-light); line-height: 1.6;"><strong style="color: var(--white);">Вывод:</strong> Общий вердикт «преувеличения» без проверки фактов — это не анализ, а догадка</p>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 15: БЛОК 5 СИЛЬНЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 15</div>
+  <div class="card">
+    <div class="card-label"><span class="num">14</span>Блок 5: Сильный промпт</div>
+    <h2 class="card-title">Сильный промпт для выявления когнитивных искажений</h2>
+    <div class="strong-prompt">
+      <div class="prompt-element"><span class="el-tag">РОЛЬ</span><span class="el-text">Ты — критический мыслитель и эксперт по формальной логике, помогающий готовиться к дебатам.</span></div>
+      <div class="prompt-element"><span class="el-tag">КОНТЕКСТ</span><span class="el-text">Я анализирую тезис из статьи о вреде соцсетей для молодёжи, чтобы найти слабые места в аргументации оппонентов.</span></div>
+      <div class="prompt-element"><span class="el-tag">ЗАДАЧА</span><span class="el-text">Разбери текст по пунктам: Выдели проверяемые ФАКТЫ и субъективные МНЕНИЯ. Найди ЛОГИЧЕСКИЕ УЛОВКИ (подмена тезиса, ложная дилемма, поспешное обобщение). Укажи на КОГНИТИВНЫЕ ИСКАЖЕНИЯ и манипуляции цифрами (откуда «90%» и «доказано научно»?). Сформулируй 3 сильных контраргумента для дебатов.</span></div>
+      <div class="prompt-element"><span class="el-tag">ОГРАНИЧЕНИЯ</span><span class="el-text">Не принимай ни одну из сторон, опирайся только на правила логики.</span></div>
+      <div class="prompt-element"><span class="el-tag">ФОРМАТ</span><span class="el-text">Таблица: Фрагмент текста | Тип уловки / искажения | Как опровергнуть в дебатах.</span></div>
+    </div>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод:</strong> Чем точнее описан контекст и ограничения — тем надёжнее анализ</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 16: БЛОК 5 ЭТАЛОННЫЙ -->
+<div class="slide">
+  <div class="slide-number">Слайд 16</div>
+  <div class="card">
+    <div class="card-label"><span class="num">15</span>Блок 5: Эталонный разбор</div>
+    <h2 class="card-title">Эталонный разбор манипуляций</h2>
+    <table class="manipulation-table">
+      <thead><tr><th>Фрагмент текста</th><th>Логическая уловка</th><th>Контраргумент для дебатов</th></tr></thead>
+      <tbody>
+        <tr><td>«Разрушают мозг»</td><td>Эмоциональное преувеличение (мнение под видом факта)</td><td>Просим уточнить медицинский диагноз и механизм «разрушения».</td></tr>
+        <tr><td>«90% страдают депрессией»</td><td>Выдуманная статистика + путаница корреляции и причины</td><td>Где ссылка на исследование? Возможно, депрессия толкает в соцсети, а не наоборот.</td></tr>
+        <tr><td>«Доказано научно»</td><td>Ложная апелляция к авторитету</td><td>Без названия журнала и выборки фраза не имеет доказательной силы.</td></tr>
+        <tr><td>«Все соцсети запретить»</td><td>Поспешное обобщение и крайность</td><td>Ошибка переносить частный случай (3+ часа в день) на всех пользователей.</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-family: var(--font-head); font-size: 18px; margin: 24px 0 16px 0; color: var(--white);">2 главных вывода:</h3>
+    <div class="conclusion-box">
+      <div class="conclusion-item"><strong>✅ Вывод 1:</strong> Нейросеть отлично работает как «тренажёр критического мышления», если запретить ей сглаживать углы.</div>
+      <div class="conclusion-item"><strong>✅ Вывод 2:</strong> Требование разделить текст на «Факт / Мнение / Манипуляция» мгновенно вскрывает слабую аргументацию.</div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙД 17: ШПАРГАЛКА -->
+<div class="slide">
+  <div class="slide-number">Слайд 17</div>
+  <div class="card">
+    <div class="card-label"><span class="num">16</span>Шпаргалка</div>
+    <h2 class="card-title">Сводная шпаргалка по лечению галлюцинаций ИИ</h2>
+    <p class="card-subtitle">Если нейросеть начинает ошибаться в любом из 5 блоков, добавь в промпт одну из этих фраз:</p>
+    <div class="cheat-list">
+      <div class="cheat-item">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="cheat-num">1</div>
+          <div class="cheat-problem">Выдумывает факты и цитаты</div>
+        </div>
+        <div class="cheat-solution">«Отвечай строго на основе загруженного текста. Если ответа нет — пиши "В тексте не указано"»</div>
+      </div>
+      <div class="cheat-item">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="cheat-num">2</div>
+          <div class="cheat-problem">Пишет общую «воду»</div>
+        </div>
+        <div class="cheat-solution">«Избегай общих фраз. Приведи 3 конкретных примера с цифрами и шагами»</div>
+      </div>
+      <div class="cheat-item">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="cheat-num">3</div>
+          <div class="cheat-problem">Ошибается в математике</div>
+        </div>
+        <div class="cheat-solution">«Не считай в уме. Напиши Python-код или формулу Excel и распиши решение по шагам»</div>
+      </div>
+      <div class="cheat-item">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="cheat-num">4</div>
+          <div class="cheat-problem">Слишком льстит и соглашается</div>
+        </div>
+        <div class="cheat-solution">«Выступи в роли строгого критика. Найди минимум 5 слабых мест в моей идее»</div>
+      </div>
+      <div class="cheat-item">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="cheat-num">5</div>
+          <div class="cheat-problem">Даёт неудобную простыню текста</div>
+        </div>
+        <div class="cheat-solution">«Оформи ответ строго в виде Markdown-таблицы из 3 колонок без вступления»</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
